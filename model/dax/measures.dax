@@ -1,0 +1,11 @@
+// المبيعات بعد الخصم وقبل المرتجعات بالريال السعودي، دون ضريبة القيمة المضافة.
+K3 Sales Before Returns =
+    SUM ( FactSalesLines[sales_before_returns] )
+
+// عدد الطلبات المكتملة المتميزة في سياق التصفية.
+K5 Completed Orders =
+    DISTINCTCOUNT ( FactSalesLines[order_id] )
+
+// المبيعات على عدد الطلبات المكتملة. تظهر قيمة فارغة في سياق بلا طلبات.
+K7 Average Order Value =
+    DIVIDE ( CONVERT ( [K3 Sales Before Returns], DOUBLE ), [K5 Completed Orders] )

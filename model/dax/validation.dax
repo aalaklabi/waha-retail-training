@@ -1,0 +1,36 @@
+// Run in Power BI Desktop > DAX query view.
+EVALUATE
+ROW (
+    "Sales_K3", [K3 Sales Before Returns],
+    "Completed_Orders_K5", [K5 Completed Orders],
+    "Average_Order_K7", ROUND ( [K7 Average Order Value], 2 ),
+    "Fact_Rows", COUNTROWS ( FactSalesLines )
+)
+
+EVALUATE
+SUMMARIZECOLUMNS (
+    DimBranch[branch_code],
+    "Sales_K3", [K3 Sales Before Returns],
+    "Completed_Orders_K5", [K5 Completed Orders],
+    "Average_Order_K7", ROUND ( [K7 Average Order Value], 2 )
+)
+ORDER BY DimBranch[branch_code]
+
+EVALUATE
+SUMMARIZECOLUMNS (
+    DimDate[month],
+    "Sales_K3", [K3 Sales Before Returns],
+    "Completed_Orders_K5", [K5 Completed Orders],
+    "Average_Order_K7", ROUND ( [K7 Average Order Value], 2 )
+)
+ORDER BY DimDate[month]
+
+EVALUATE
+ROW (
+    "Medinah_2025_02_28_No_Orders",
+    CALCULATE (
+        ISBLANK ( [K3 Sales Before Returns] ) && ISBLANK ( [K5 Completed Orders] ) && ISBLANK ( [K7 Average Order Value] ),
+        DimBranch[branch_code] = "MED-01",
+        DimDate[date] = DATE ( 2025, 2, 28 )
+    )
+)
