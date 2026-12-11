@@ -1,0 +1,64 @@
+// Run in Power BI Desktop > DAX query view. Expected: 22 passed, 0 failed.
+DEFINE
+    VAR Expected =
+        DATATABLE (
+            "Scope", STRING, "Key", STRING, "Rows", INTEGER, "K5", INTEGER,
+            "K3", CURRENCY, "K7", CURRENCY,
+            {
+                { "total", "2025", 50079, 16585, 1702418.67, 102.65 },
+                { "branch", "RYD-01", 8405, 2778, 284948.58, 102.57 },
+                { "branch", "RYD-02", 6535, 2158, 220883.79, 102.36 },
+                { "branch", "JED-01", 7899, 2661, 270755.79, 101.75 },
+                { "branch", "JED-02", 5826, 1934, 195104.09, 100.88 },
+                { "branch", "DMM-01", 6001, 1968, 206314.77, 104.83 },
+                { "branch", "MKK-01", 6179, 2022, 207340.59, 102.54 },
+                { "branch", "AHB-01", 4882, 1605, 168438.85, 104.95 },
+                { "branch", "MED-01", 4352, 1459, 148632.21, 101.87 },
+                { "month", "2025-01", 3902, 1262, 134016.17, 106.19 },
+                { "month", "2025-02", 3295, 1103, 111436.15, 101.03 },
+                { "month", "2025-03", 5239, 1719, 179443.63, 104.39 },
+                { "month", "2025-04", 4134, 1382, 140404.88, 101.60 },
+                { "month", "2025-05", 4177, 1406, 139292.57, 99.07 },
+                { "month", "2025-06", 4235, 1387, 143450.45, 103.42 },
+                { "month", "2025-07", 4069, 1366, 138983.02, 101.74 },
+                { "month", "2025-08", 3954, 1344, 136287.10, 101.40 },
+                { "month", "2025-09", 4068, 1369, 135754.70, 99.16 },
+                { "month", "2025-10", 4326, 1424, 143363.82, 100.68 },
+                { "month", "2025-11", 4318, 1408, 148000.67, 105.11 },
+                { "month", "2025-12", 4362, 1415, 151985.51, 107.41 },
+                { "empty_branch_date", "MED-01 / 2025-02-28", 0, BLANK (), BLANK (), BLANK () }
+            }
+        )
+    VAR Checked =
+        GENERATE (
+            Expected,
+            VAR _caseScope = [Scope]
+            VAR _caseKey = [Key]
+            VAR BranchFilter =
+                FILTER (
+                    ALL ( DimBranch ),
+                    NOT ( _caseScope IN { "branch", "empty_branch_date" } )
+                        || DimBranch[branch_code] = LEFT ( _caseKey, 6 )
+                )
+            VAR DateFilter =
+                FILTER (
+                    ALL ( DimDate ),
+                    ( _caseScope <> "month" || DimDate[month] = _caseKey )
+                        && ( _caseScope <> "empty_branch_date" || DimDate[date] = DATE ( 2025, 2, 28 ) )
+                )
+            VAR ActualRows = COALESCE ( CALCULATE ( COUNTROWS ( FactSalesLines ), BranchFilter, DateFilter ), 0 )
+            VAR ActualK3 = CALCULATE ( [K3 Sales Before Returns], BranchFilter, DateFilter )
+            VAR ActualK5 = CALCULATE ( [K5 Completed Orders], BranchFilter, DateFilter )
+            VAR RawK7 = CALCULATE ( [K7 Average Order Value], BranchFilter, DateFilter )
+            VAR ActualK7 = IF ( ISBLANK ( RawK7 ), BLANK (), ROUND ( RawK7, 2 ) )
+            RETURN
+                ROW ( "ActualK3", ActualK3, "ActualK5", ActualK5, "RawK7", RawK7, "ActualK7", ActualK7, "Pass", ActualRows == [Rows] && ActualK3 == [K3] && ActualK5 == [K5] && ActualK7 == [K7] )
+        )
+EVALUATE
+ROW (
+    "Scenarios", COUNTROWS ( Checked ),
+    "Passed", COALESCE ( COUNTROWS ( FILTER ( Checked, [Pass] ) ), 0 ),
+    "Failed", COALESCE ( COUNTROWS ( FILTER ( Checked, NOT [Pass] ) ), 0 )
+)
+EVALUATE
+FILTER ( Checked, NOT [Pass] )

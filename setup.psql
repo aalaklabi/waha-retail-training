@@ -1,0 +1,17 @@
+\set ON_ERROR_STOP on
+SET client_encoding = 'UTF8';
+SET client_min_messages = warning;
+CREATE SCHEMA waha_training;
+SET search_path = waha_training, pg_catalog;
+\ir dataset/schema.sql
+\cd dataset
+\copy branches FROM 'csv/branches.csv' WITH (FORMAT csv, HEADER true)
+\copy categories FROM 'csv/categories.csv' WITH (FORMAT csv, HEADER true)
+\copy products FROM 'csv/products.csv' WITH (FORMAT csv, HEADER true)
+\copy customers FROM 'csv/customers.csv' WITH (FORMAT csv, HEADER true)
+\copy orders FROM 'csv/orders.csv' WITH (FORMAT csv, HEADER true)
+\copy order_items FROM 'csv/order_items.csv' WITH (FORMAT csv, HEADER true)
+\copy returns FROM 'csv/returns.csv' WITH (FORMAT csv, HEADER true)
+\copy inventory_snapshots FROM 'csv/inventory_snapshots.csv' WITH (FORMAT csv, HEADER true)
+\copy monthly_targets FROM 'csv/monthly_targets.csv' WITH (FORMAT csv, HEADER true)
+\ir dataset/checks.sql

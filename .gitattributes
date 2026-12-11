@@ -1,0 +1,4 @@
+dataset/** -text
+model/** -text
+EXERCISES_SQL_*.md -text
+assets/** -text
