@@ -1,10 +1,20 @@
-# Waha Stores · PostgreSQL and Power BI Training Data
+# Waha Stores · Retail Training
 
-**متاجر واحة · A fictional Saudi neighbourhood retailer**
+Reconcile a 2025 Power BI sales dashboard with source transactions from a fictional Saudi retailer.
 
-A standalone course database for following a retail transaction from order entry through returns, inventory, reporting, and reconciliation. All records are generated for training. Customer names in the original source were assembled from common names.
+![Original Waha Power BI dashboard showing completed orders, sales before returns, and branch performance](assets/dashboard.jpg)
 
-![Original Waha 2025 sales dashboard](assets/dashboard.jpg)
+**متاجر واحة · PostgreSQL and Power BI training data**
+
+**Data preview · 2025 sales before returns**
+
+| Branch | Completed orders | Sales (SAR) |
+| --- | ---: | ---: |
+| RYD-01 | 2,778 | 284,948.58 |
+| JED-01 | 2,661 | 270,755.79 |
+| DMM-01 | 1,968 | 206,314.77 |
+
+Three branches from the [Power BI reference results](model/qa/expected-results.csv). The training database follows transactions through sales, returns, inventory, reporting, and reconciliation. All records are generated for training. Customer names in the original source were assembled from common names.
 
 ## Download and start
 
