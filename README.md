@@ -6,9 +6,9 @@ Reconcile a 2025 Power BI sales dashboard with source transactions from a fictio
 
 **متاجر واحة · PostgreSQL and Power BI training data**
 
-**Data preview · 2025 sales before returns**
+**Data preview · 2025 completed orders and sales before returns**
 
-| Branch | Completed orders | Sales (SAR) |
+| Branch | Orders | Sales (SAR) |
 | --- | ---: | ---: |
 | RYD-01 | 2,778 | 284,948.58 |
 | JED-01 | 2,661 | 270,755.79 |
